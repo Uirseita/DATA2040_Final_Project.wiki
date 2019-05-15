@@ -22,8 +22,11 @@ In conclusion, I changed the architecture of a pre-trained image embedding model
  
 
 ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_Euclidean_distance.png)
+
 Figure 1 The accuracy curve and ROC curve of Euclidean distance metrics
+
  ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_cosine_proximity.png)
+
 Figure 2 The accuracy curve and ROC curve of cosine proximity metrics
 
 
