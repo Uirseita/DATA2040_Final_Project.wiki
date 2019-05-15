@@ -6,6 +6,10 @@ This CNN mini project is part of the DATA 2040 Final Project. The code could be 
 This project is a transfer learning project. The pre-trained model could be found in the blog post - https://sefiks.com/2018/09/03/face-recognition-with-facenet-in-keras/. 
 This model is an image embedding model, an implementation of FaceNet. The most part of the architecture is convolutional neural networks (CNN) with inception cells with residuals. The detailed architecture is InceptionResNet-V1 (https://arxiv.org/abs/1602.07261). It takes an input of (160, 160, 3) RGB image and generates an output of a 128-dimensional vector as a vector embedding of the input image. In the 128D vector space, the vectors of images of the same person are closer to each other; the vectors of images of different persons are far away. 
 
+![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/InceptionResNetv1.png)
+
+Figure 1. The architecture of InceptionResNet-V1
+
 My modification to the architecture is adding a dense layer with 512 neurons with LeakyRelu activation (α=0.1) before the dense layer with 128 neurons, and an l2 normalization layer before the dense layer to make sure the output vector has length 1. I make these modifications because if I change the convolutional part of the pre-trained model, the re-training process will take much longer. So I decided to add an extra dense layer. The normalization is to better fit the Euclidean distance of test in LFW dataset. 
 The training of this image embedding model is an implementation of one-shot learning with Siamese Network (modified Notebook 2.1 in https://github.com/Golbstein/keras-face-recognition). Siamese network is parallelization of three exactly the same neural networks. A triplet of anchor, positive and negative sample is selected. These three samples are passed to the encoder, generates three output vectors. The goal of the encoder is to minimize the distance between the anchor and the positive and maximize the distance between the anchor and the negative. So a triplet loss (Equation 1) is used. 
 
@@ -24,11 +28,11 @@ In conclusion, I changed the architecture of a pre-trained image embedding model
 
 ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_Euclidean_distance.png)
 
-Figure 1 The accuracy curve and ROC curve of Euclidean distance metrics
+Figure 2. The accuracy curve and ROC curve of Euclidean distance metrics
 
  ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_cosine_proximity.png)
 
-Figure 2 The accuracy curve and ROC curve of cosine proximity metrics
+Figure 3. The accuracy curve and ROC curve of cosine proximity metrics
 
 
 
