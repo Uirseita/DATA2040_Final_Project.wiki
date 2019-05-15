@@ -9,6 +9,7 @@ This model is an image embedding model, an implementation of FaceNet. The most p
 My modification to the architecture is adding a dense layer with 512 neurons with LeakyRelu activation (α=0.1) before the dense layer with 128 neurons, and an l2 normalization layer before the dense layer to make sure the output vector has length 1. I make these modifications because if I change the convolutional part of the pre-trained model, the re-training process will take much longer. So I decided to add an extra dense layer. The normalization is to better fit the Euclidean distance of test in LFW dataset. 
 The training of this image embedding model is an implementation of one-shot learning with Siamese Network (modified Notebook 2.1 in https://github.com/Golbstein/keras-face-recognition). Siamese network is parallelization of three exactly the same neural networks. A triplet of anchor, positive and negative sample is selected. These three samples are passed to the encoder, generates three output vectors. The goal of the encoder is to minimize the distance between the anchor and the positive and maximize the distance between the anchor and the negative. So a triplet loss (Equation 1) is used. 
 
+https://latex.codecogs.com/gif.latex?L%3D%5Csum_%7Bi%3D1%7D%5EN%20%5B%7C%5Cmathbf%7Bv%7D_i%28%5Ctext%7Banchor%7D%29-%5Cmathbf%7Bv%7D_i%28%5Ctext%7Bpositive%7D%29%7C%5E2-%5Cmathbf%7Bv%7D_i%28%5Ctext%7Banchor%7D%29-%5Cmathbf%7Bv%7D_i%28%5Ctext%7Bnegative%7D%29%7C%5E2&plus;%5Calpha%5D_&plus;
 
 Equation 1. Triplet loss function
 
