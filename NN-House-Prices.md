@@ -50,3 +50,11 @@ Model 1 shows that the training loss exponentially decreased during the first, s
 Model 2 shows that the training loss exponentially decreased between the first and fifth epoch and then gradually decreased between the sixth and twentieth epoch. For validation error, the loss saw an exponential decrease during the first and second epoch, and then validation loss decreased slowed with some slight increases along the way, all the way until the twentieth epoch. The validation error stabilized between the 0.60 and 0.70 loss region. The second neural network model was fitted on the validation data and gave a (validation score) mean absolute error of 0.5034. This means that the average error of the predicted values compared to the actual values is 50.34%.
 
 When comparing the first and the second neural network model, we can see that the first model has a lower mean absolute error of 47.29%, while the second neural network model has a mean absolute error of 50.34%. Therefore the first neural network model should be selected because of a lower mean absolute error score. By choosing the first model, it shows that our problem is more suited with a wider and less deep neural network architecture. To better understand if this is true, I should add more nodes in the first few layers and reduce the number of overall layers then re-train the model to compare.
+
+#Links
+Notebook (Code): https://github.com/Uirseita/DATA2040_Final_Project/blob/master/NN_Mini_Project/House_Price.ipynb
+Initial Dataset:
+https://drive.google.com/drive/u/0/folders/13JyzKDcTnEEyo2IJ6gXmPvTEVVCGS5zE
+Cleaned Dataset:
+https://drive.google.com/drive/folders/14VW2-a3BWSb_LJa1VsnMAsRkHZgPbDis?usp=sharing
+
