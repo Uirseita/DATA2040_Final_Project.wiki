@@ -39,7 +39,7 @@ Next, we proceed with the recurrent neural networks. RNNs are designed to deal w
 
 ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/RNN_figure.png)
 
-> Figure: RNN Basics
+> Figure: RNN Basics (Source: _Nature_)
 
 The basic architecture of the recurrent neural network is showed in the figure above. The key point is that there is an input x_t at each time step, and a hidden state st that changes at each time stamp as new data points arrive. Each time step also has an output value o_t For example, in a time-series setting, the output o_t might be the forecasted prediction of x_t+1. When used in the text setting of predicting the next word, this approach is referred to as language modeling. In some applications, we do not output o_t at each time step, but only at the end of the sequence. For example, if one is trying the classify the attitude of a sentence as “positive” or “negative,” the output will occur only at the final time step.
 
