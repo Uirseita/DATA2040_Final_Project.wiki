@@ -19,20 +19,24 @@ Equation 1. Triplet loss function
 
 The original training dataset is VGGFace2 (https://www.robots.ox.ac.uk/~vgg/data/vgg_face2/) which has 3.31 million faces of 9131 identities. The new training dataset I use is aligned celebrity dataset (http://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) which has about 200,000 faces of over 8000 identities. The test dataset is Labeled Faces in the Wild (LFW) dataset (http://vis-www.cs.umass.edu/lfw/).  
 Before training the model, I did some data preprocessing to crop faces (modified https://gist.github.com/tilfin/98bbba47fdc4ac10c4069cce5fabd834) from training images and reshape to (160, 160, 3) to fit the input shape of the model. Only the parameters in the dense layers are set to be trainable. 
-I did the train test split and trained the modified model for 5 epochs. Each epoch takes about 1.5 hours. The lowest validation loss is in the first epoch which is 0.0321. So the model is overfitting starting from the second epoch. This means the extra dense layer is redundant. 
+I did the train test split and trained the modified model for 5 epochs. Each epoch takes about 1.5 hours. The lowest validation loss is 0.0290 in the fourth epoch (Figure 2). But the validation loss tends to increase a little starting from the second epoch. So the model is overfitting. This means the extra dense layer is redundant. 
 
-When testing on the LFW dataset (modified https://github.com/serengil/tensorflow-101/blob/master/python/facenet.ipynb), I wrote a function to find the best decision threshold for Euclidean distance and cosine proximity respectively. When the number of sampled pairs is 600. The best threshold for Euclidean is 0.94, the best accuracy is 0.9183 (Figure 1). The best threshold for Euclidean is 0.35, the best accuracy is 0.9168 (Figure 2). In the test result of the original pre-trained model which I did in Project One, the best accuracy is 0.98. So the modified model performed worse than the original model which also indicates the extra dense layer is redundant. When tested on all 6000 pairs using Euclidean distance as metrics, the test accuracy is 0.9028 which is also worse than the original model (0.9585). 
+![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/train_validation_loss.png)
+
+Figure 2. Train and validation loss
+
+When testing on the LFW dataset (modified https://github.com/serengil/tensorflow-101/blob/master/python/facenet.ipynb), I wrote a function to find the best decision threshold for Euclidean distance and cosine proximity respectively. When the number of sampled pairs is 600. The best threshold for Euclidean is 0.94, the best accuracy is 0.9183 (Figure 2). The best threshold for Euclidean is 0.35, the best accuracy is 0.9168 (Figure 3). In the test result of the original pre-trained model which I did in Project One, the best accuracy is 0.98. So the modified model performed worse than the original model which also indicates the extra dense layer is redundant. When tested on all 6000 pairs using Euclidean distance as metrics, the test accuracy is 0.9028 which is also worse than the original model (0.9585). 
 
 In conclusion, I changed the architecture of a pre-trained image embedding model, trained on a new dataset and tested on another dataset. The test performance is worse than the original model probably because of overfitting. It is also possible that the pre-trained convolutional part is not suitable for the new training dataset. If I re-train the whole model, it may perform better, but I don't have enough computational resource to do that. 
  
 
 ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_Euclidean_distance.png)
 
-Figure 2. The accuracy curve and ROC curve of Euclidean distance metrics
+Figure 3. The accuracy curve and ROC curve of Euclidean distance metrics
 
  ![](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/CNN_mini_project/images/threshold_cosine_proximity.png)
 
-Figure 3. The accuracy curve and ROC curve of cosine proximity metrics
+Figure 4. The accuracy curve and ROC curve of cosine proximity metrics
 
 
 
