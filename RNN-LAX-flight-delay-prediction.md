@@ -40,7 +40,7 @@ The first RNN uses two GRUs, with 32 and 64 units, respectively, with `dropout =
 ![Figure 2: architecture of RNN #1](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
 > Figure 2: architecture of RNN #1, first GRU has 32 units, second has 64
 
-![Figure 3: general architecture of our GRU RNNs, but with specified changes to parameters](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
+![Figure 3: general architecture of our GRU RNNs, but with specified changes to parameters](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/GRU_architecture.png?raw=true)
 > Figure 3: general architecture of our GRU RNNs, but with specified changes to parameters
 
 After running the first RNN, we try increasing the units of the first layer to 64, so that the architecture is as follows. More units allow for more complex adaptations in the network, while having the risk of overfitting, and additional computational demands. By changing this value, we want to investigate whether this trade off is worth it, using these particular parameter values.
