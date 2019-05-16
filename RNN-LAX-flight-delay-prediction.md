@@ -27,7 +27,7 @@ To create the dataset to input into an RNN, we also set a `look_back`, or the nu
 # Modelling
 We note that 1 - mean(departure delay) = 0.768. In other words, 76.8% of flights are on-time in our data, so the most naive model would be to assume all flights are on-time, which would achieve an accuracy of 76.8%. This is a quick, but reasonable (and actually performed better than some of the previous methods we tried last semester) method to obtain a baseline.
 
-The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 neurons (relu activations and 0.2 dropout rate), with a last dense layer with look_back neurons and softmax activation. All our models were compiled with the `adam` optimizer and `binary_crossentropy` loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
+The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 units (`relu` activation and 0.2 dropout rate), with a last dense layer with `look_back` units and `softmax` activation. All our models were compiled with the `adam` optimizer and `binary_crossentropy` loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
 
 ![Figure 1: architecture of baseline NN](https://raw.githubusercontent.com/Uirseita/DATA2040_Final_Project/master/RNN_mini_project/dense_arch.PNG)
 > Figure 1: architecture of baseline NN
@@ -35,19 +35,27 @@ The more sophisticated baseline we started with was a simple neural network with
 
 Next, we proceed with the recurrent neural networks. We first try an RNN with two Gated Recurrent Units (GRU), following Cho et al. 2014 and Chung et al. 2014, who first introduce the GRU and then discuss its differences when compared to long short-term memory (LSTM) models. Compared to other RNN layer types, LSTMs and GRUs "effectively create shortcut paths that bypass multiple temporal steps. These shortcuts allow the error to be back-propagated easily without too quickly vanishing [...] as a result of passing through multiple, bounded nonlinearities, thus reducing the difficulty due to vanishing gradients" (Chung et al. 2014). 
 
-The first RNN uses two GRUs, with 32 and 64 neurons, respectively, with `dropout = 0.1` and `recurrent_dropout = 0.2`, and a final dense layer with `look_back` neurons and softmax activation. These are reasonable starting values, and Chollet uses similar values in his textbook; we also used these on a homework assignment.
+The first RNN uses two GRUs, with 32 and 64 units, respectively, with `dropout = 0.1` and `recurrent_dropout = 0.2`, and a final dense layer with `look_back` units and softmax activation. These are reasonable starting values, and Chollet uses similar values in his textbook; we also used these on a homework assignment.
 
 ![Figure 2: architecture of RNN #1](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
-> Figure 2: architecture of RNN #1
+> Figure 2: architecture of RNN #1, first GRU has 32 units, second has 64
 
-After running the first RNN, we try increasing the neurons of the first layer to have 64 neurons, so that the architecture is as follows. More neurons allows for more complex adaptations in the network, while having the risk of overfitting, and additional computational demands. By changing this value, we want to investigate whether this trade off is worth it, using these particular parameter values.
+![Figure 3: general architecture of our GRU RNNs, but with specified changes to parameters](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
+> Figure 3: general architecture of our GRU RNNs, but with specified changes to parameters
 
-![Figure 3: architecture of RNN #2](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn2_arch.PNG?raw=true)
-> Figure 3: architecture of RNN #2
+After running the first RNN, we try increasing the units of the first layer to 64, so that the architecture is as follows. More units allow for more complex adaptations in the network, while having the risk of overfitting, and additional computational demands. By changing this value, we want to investigate whether this trade off is worth it, using these particular parameter values.
+
+![Figure 4: architecture of RNN #2](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn2_arch.PNG?raw=true)
+> Figure 4: architecture of RNN #2, both GRU layers have 64 units
 
 Then, for RNN #3, we try making both the `dropout = 0.2`. This has the same architecture as RNN #2, but we only tweak the dropout rates to isolate our comparison. We tweak the dropout rate because dropout is used to prevent overfitting, by preventing co-adaptions on training idea via randomly dropping out units. Since the RNNs can easily overfit, we were curious to see the effects of changing this parameter.
 
-For RNN #4, we change the `recurrent_initializer` to be `'he_normal'` instead of `'glorot_uniform'`, which is the default, Xavier uniform initializer.
+For RNN #4, we change the `recurrent_initializer` to be `'he_normal'` instead of `'glorot_uniform'`, which is the default, Xavier uniform initializer. The reason for this change was to explore the effects of different initialization techniques on the outcomes, since neural networks are sensitive in general to initialization (ie, they can take longer to learn if the initialization scheme is poor).
+
+For the last RNN model, RNN #5, we replace the GRU layers with LSTM layers, with 64 units and the same `dropout=0.2` and `recurrent_initializer='he_normal'` as in RNN #4.
+
+![Figure 5: architecture of RNN #5](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn5_arch.PNG?raw=true)
+> Figure 5: architecture of RNN #5, using LSTM
 
 
 # Results
