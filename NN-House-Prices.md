@@ -51,7 +51,8 @@ Model 2 shows that the training loss exponentially decreased between the first a
 
 When comparing the first and the second neural network model, we can see that the first model has a lower mean absolute error of 47.29%, while the second neural network model has a mean absolute error of 50.34%. Therefore the first neural network model should be selected because of a lower mean absolute error score. By choosing the first model, it shows that our problem is more suited with a wider and less deep neural network architecture. To better understand if this is true, I should add more nodes in the first few layers and reduce the number of overall layers then re-train the model to compare.
 
-#Links
+# Links
+
 Notebook (Code): https://github.com/Uirseita/DATA2040_Final_Project/blob/master/NN_Mini_Project/House_Price.ipynb
 
 Initial Dataset:
