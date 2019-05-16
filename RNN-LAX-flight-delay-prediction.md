@@ -4,7 +4,9 @@ The purpose of this project was to extend our flight delay prediction model from
 # Data and Preprocessing
 The data used was a subset of the 2016-2017 domestic flight data from our previous project (we just select the LAX airport for this example due to computational demands, as the entire dataset is over 6 GB, while our subset is 286 MB). Our cleaned dataset (https://www.dropbox.com/s/tx0yvl1mnn8r5h4/cleaned_LAX.csv?dl=0) was created by combining four datasets:
 1. Carrier On-Time Performance Report (BTS)
+
 This contains info such as origin, destination, date, time, tail number, delay, taxi time, etc.
+
 2. Aircraft Tail Data (FAA)
 3. Aircraft Seat Configurations (Planespotters)
 4. Hourly LCD Weather Reports (NOAA)
