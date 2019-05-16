@@ -39,9 +39,13 @@ Next, we proceed with the recurrent neural networks.
 
 RNN is designed to deal with sequential data like time-series, text sentences, gene sequences and so on. Suppose the input is of the form x1,x2,…,xn, where xn is a d-dimensional point received at the time step t. For example, in a text setting, the vector xt will contain the one-hot-encoded word at the tth time step. The key point about a sequence is that the successive words are dependent on one another. Therefore, it is helpful to receive a particular input xt only after the earlier inputs have already been received and converted into a hidden state. The traditional type of feedforward network in which all inputs feed into the first layer does not achieve this goal. Therefore, the recurrent neural network allows the input xt to interact directly with the hidden state created from the inputs at previous time stamps. 
 
-![Figure : architecture of RNN](https://raw.githubusercontent.com/Uirseita/DATA2040_Final_Project/master/RNN_mini_project/RNN figure.PNG)
-> Figure : architecture of RNN
-RNN figure
+![Figure 4: architecture of RNN #2](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn2_arch.PNG?raw=true)
+> Figure 4: architecture of RNN #2, both GRU layers have 64 units
+
+![Figure : RNN Basics]
+(https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/RNN figure.PNG?raw=true)
+> Figure : RNN Basics
+
 
 The basic architecture of the recurrent neural network is showed in the figure above. The key point is that there is an input xt at each time step, and a hidden state st that changes at each time stamp as new data points arrive. Each time step also has an output value ot For example, in a time-series setting, the output ot might be the forecasted prediction of xt+1. When used in the text setting of predicting the next word, this approach is referred to as language modeling. In some applications, we do not output ot at each time step, but only at the end of the sequence. For example, if one is trying the classify the attitude of a sentence as “positive” or “negative,” the output will occur only at the final time step.
 
