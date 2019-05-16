@@ -9,8 +9,7 @@ This artificial neural network that was used in this project was inspired by con
 
 # Neural Network Basics
 Before I get into the details of explaining the design, processing, and results of my neural network, I wanted to go over some basics of neural networks. The different components to create a neural network include layers, input data, loss function, and the optimizer. The interactions between these different components could be seen in the diagram below.
-
-NN_Mini_Project/Screen Shot 2019-05-15 at 15.28.40.png
+![](NN_Mini_Project/Screen Shot 2019-05-15 at 15.28.40.png)
 
 This figure illustrates that the input data X, in our case it is a data frame containing the different variables that help determine the house price, is the beginning of running the neural network. These inputs are fed into the layers and in turn, these layers assign weights the different variables. Basically, these weights determine which combination of variables are best at predicting house prices. Then based on these weights, our neural network gives out predictions house price predictions Y’ that are compared to the actual true house prices Y through a loss function. The loss function or also known as the objective function is the quantity that will be minimized during training. This loss function will depend on what Y is being predicted. If the Y being predicted is a regression problem, the loss function used would be mean squared error (MSE). If the problem was a binary classification problem or a multi-class classification problem, the loss function used would be the cross-entropy or also known as logarithmic loss. This would then produce a loss score which would be given to the optimizer where it will determine how the network will be updated. The optimizer implements a specific variant of stochastic gradient descent (SGD). 
 
