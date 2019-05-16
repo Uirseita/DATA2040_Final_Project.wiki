@@ -20,19 +20,22 @@ This has information about number of seats per airplane, and was also obtained v
 This contains information on weather types, temperature, pressure, visibility, wind speed and direction, per airport. We matched the WBAN airport codes to merge the weather data with the BTS data.
 
 ## Preprocessing
-We first sorted the values by date and time, since they were not ordered chronologically. After selecting certain informative features (number of seats, destination passenger count, carrier airline, distance of flight, departure time, origin temperature, origin precipitation, airplane manufacturer) for our X features, we transformed the categorical manufacturer name into a one-hot-encoded matrix. After, we fit a MinMaxScaler to standardize the values, so that there would be no vanishing or exploding gradient issues in the neural networks. 
+We first sorted the values by date and time, since they were not ordered chronologically. After selecting certain informative features (number of seats, destination passenger count, carrier airline, distance of flight, departure time, origin temperature, origin precipitation, airplane manufacturer) for our X features, we transformed the categorical manufacturer name into a one-hot-encoded matrix. After, we fit a `MinMaxScaler` to standardize the values, so that there would be no vanishing or exploding gradient issues in the neural networks. 
 
-To create the dataset to input into an RNN, we also set a "look_back," or the number of preceding flights' data to include in the model, making our matrix of X values a 3rd order tensor, with the middle dimension equal to the value of look_back. We create a train/test split with 20% of the observations reserved for validation. After these steps, the data is ready to be input into our models.
+To create the dataset to input into an RNN, we also set a `look_back`, or the number of preceding flights' data to include in the model, making our matrix of X values a 3rd order tensor, with the middle dimension equal to the value of look_back. We create a train/test split with 20% of the observations reserved for validation. After these steps, the data is ready to be input into our models.
 
 # Modelling
 We note that 1 - mean(departure delay) = 0.768. In other words, 76.8% of flights are on-time in our data, so the most naive model would be to assume all flights are on-time, which would achieve an accuracy of 76.8%. This is a quick, but reasonable (and actually performed better than some of the previous methods we tried last semester) method to obtain a baseline.
 
-The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 neurons (relu activations and 0.2 dropout rate), with a last dense layer with look_back neurons and softmax activation. All our models were compiled with the adam optimizer and binary_crossentropy loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
+The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 neurons (relu activations and 0.2 dropout rate), with a last dense layer with look_back neurons and softmax activation. All our models were compiled with the `adam` optimizer and `binary_crossentropy` loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
 
 ![Figure 1: architecture of baseline NN](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
-Figure 1: architecture of baseline NN
+> Figure 1: architecture of baseline NN
 
-Next, we proceed with the recurrent neural networks. W
+
+Next, we proceed with the recurrent neural networks. We first try an RNN with two Gated Recurrent Units (GRU), following Cho et al. 2014 and Chung et al. 2014, who first introduce the GRU and then discuss its differences when compared to long short-term memory (LSTM) models. Compared to other RNN layer types, LSTMs and GRUs "effectively create shortcut paths that bypass multiple temporal steps. These shortcuts allow the error to be back-propagated easily without too quickly vanishing [...] as a result of passing through multiple, bounded nonlinearities, thus reducing the difficulty due to vanishing gradients" (Chung et al. 2014). 
+
+The first RNN uses two GRUs, with 32 and 64 neurons, respectively, with `dropout = 0.1` and `recurrent_dropout = 0.2`, and a final dense layer with `look_back` neurons and softmax activation.
 
 # Results
 Results
