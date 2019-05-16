@@ -58,9 +58,31 @@ For the last RNN model, RNN #5, we replace the GRU layers with LSTM layers, with
 ![Figure 5: architecture of RNN #5](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn5_arch.PNG?raw=true)
 > Figure 5: architecture of RNN #5, using LSTM
 
+We used a `look_back = 5` for the RNN models, since we tried 10, but it performed worse, as we will discuss in the results section.
+
+Code (RNN.ipynb) and trained models (as .h5) are available in the RNN_mini_project folder of this repository.
 
 # Results
-Results
+Our naive non-model, or putting all 0s for `DEP_DELAY15`, achieves 76.8% accuracy, so we definitely must improve on this result.
+
+The first neural network, only using dense layers, achieves a validation accuracy of about 83%. This is a more reasonable accuracy for our RNNs.
+
+![Figure 6: results of dense NN](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/dense_results.PNG?raw=true)
+> Figure 6: results of dense NN
+
+The first four RNNs performed almost identically, achieving validation accuracies of 85%, significantly improving over the baseline model. Here are the results from RNN #4 (RNN #1, #2, #3 omitted from this wiki page, but available in the repository).
+
+![Figure 7: results of RNN #4, roughly equivalent to RNN #1, #2, #3](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn4_results.PNG?raw=true)
+> Figure 7: results of RNN #4, roughly equivalent to RNN #1, #2, #3
+
+The last RNN, RNN #5, used LSTM instead of GRU. The performance of this model was nearly as good as the GRU models (RNN #1-#4), achieving a validation accuracy of 84.5%. While the performance of GRU vs LSTM was approximately the same, the LSTM RNN took an average of 72 seconds per epoch to train, versus 56 seconds per epoch for the first four RNNs, on an i7-4790k CPU. This is almost a 30% increase in time spent training for no performance gain.
+
+We also tried modifying the dataset passed into the RNN (we just used RNN #1) by trying `look_back = 10` instead of `5`. Unfortunately, training time per epoch took almost twice as long, and the validation accuracy was only 79.5%, representing a significant loss in performance compared to the `look_back = 5` RNN #1.
+
+![Figure 8: results of RNN #1 with lookback = 10](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/10lb_acc.png?raw=true)
+> Figure 8: results of RNN #1 with lookback = 10
+
+Lastly, we compared the performance of the RNNs to a random forest model (via sklearn). Using `n_estimators = 50` and `max_depth = 50`, with an 80/20 train/test split, the random forest test accuracy score was 86.5%, which means that random forest can provide incredible results in very little time / setup. However, for more complex patterns, or additional data preprocessing (e.g. using more than LAX and adding more features which connect the flights in time series), one might expect the RNNs to outpace the random forest.
 
 # Discussion
 Discussing
