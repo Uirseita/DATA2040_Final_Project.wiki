@@ -19,6 +19,9 @@ This has information about number of seats per airplane, and was also obtained v
 
 This contains information on weather types, temperature, pressure, visibility, wind speed and direction, per airport. We matched the WBAN airport codes to merge the weather data with the BTS data.
 
+## Preprocessing
+We first sorted the values by date and time, since they were not ordered chronologically. After selecting certain informative features (number of seats, destination passenger count, carrier airline, distance of flight, departure time, origin temperature, origin precipitation, airplane manufacturer) for our X features, we transformed the categorical manufacturer name into a one-hot-encoded matrix. After, we fit a MinMaxScaler to standardize the values, so that there would be no vanishing or exploding gradient issues in the models.
+
 # Model
 The model
 
