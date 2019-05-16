@@ -26,6 +26,7 @@ We first sorted the values by date and time, since they were not ordered chronol
 To create the dataset to input into an RNN, we also set a `look_back`, or the number of preceding flights' data to include in the model, making our matrix of X values a 3rd order tensor, with the middle dimension equal to the value of look_back. We create a train/test split with 20% of the observations reserved for validation. After these steps, the data is ready to be input into our models, as `X_train.shape: (338717, 5, 12)` and `y_train.shape: (338717, 5)`. In our RNNs, we use the `X_test` and `y_test` in `validation_data=(X_test, y_test)` in the `model.fit()` function.
 
 # Modelling
+## Baseline
 We note that 1 - mean(departure delay) = 0.768. In other words, 76.8% of flights are on-time in our data, so the most naive model would be to assume all flights are on-time, which would achieve an accuracy of 76.8%. This is a quick, but reasonable (and actually performed better than some of the previous methods we tried last semester) method to obtain a baseline.
 
 The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 units (`relu` activation and 0.2 dropout rate), with a last dense layer with `look_back` units and `softmax` activation (softmax outputs a probability between 0 and 1 for our binary classification problem, as a vector of length `look_back`). All our models were compiled with the `adam` optimizer and `binary_crossentropy` loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
@@ -33,8 +34,12 @@ The more sophisticated baseline we started with was a simple neural network with
 ![Figure 1: architecture of baseline NN](https://raw.githubusercontent.com/Uirseita/DATA2040_Final_Project/master/RNN_mini_project/dense_arch.PNG)
 > Figure 1: architecture of baseline NN
 
+## RNNs
+Next, we proceed with the recurrent neural networks. 
 
-Next, we proceed with the recurrent neural networks. We first try an RNN with two Gated Recurrent Units (GRU), following Cho et al. 2014 and Chung et al. 2014, who first introduce the GRU and then discuss its differences when compared to long short-term memory (LSTM) models. Compared to other RNN layer types, LSTMs and GRUs "effectively create shortcut paths that bypass multiple temporal steps. These shortcuts allow the error to be back-propagated easily without too quickly vanishing [...] as a result of passing through multiple, bounded nonlinearities, thus reducing the difficulty due to vanishing gradients" (Chung et al. 2014). 
+**INCLUDE MORE DETAILS ABOUT RNN - GRU + LSTM HERE**
+
+We first try an RNN with two Gated Recurrent Units (GRU), following Cho et al. 2014 and Chung et al. 2014, who first introduce the GRU and then discuss its differences when compared to long short-term memory (LSTM) models. Compared to other RNN layer types, LSTMs and GRUs "effectively create shortcut paths that bypass multiple temporal steps. These shortcuts allow the error to be back-propagated easily without too quickly vanishing [...] as a result of passing through multiple, bounded nonlinearities, thus reducing the difficulty due to vanishing gradients" (Chung et al. 2014). 
 
 The first RNN uses two GRUs, with 32 and 64 units, respectively, with `dropout = 0.1` and `recurrent_dropout = 0.2`, and a final dense layer with `look_back` units and softmax activation. These are reasonable starting values, and Chollet uses similar values in his textbook; we also used these on a homework assignment.
 
