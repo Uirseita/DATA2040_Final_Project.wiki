@@ -53,8 +53,10 @@ When comparing the first and the second neural network model, we can see that th
 
 #Links
 Notebook (Code): https://github.com/Uirseita/DATA2040_Final_Project/blob/master/NN_Mini_Project/House_Price.ipynb
+
 Initial Dataset:
 https://drive.google.com/drive/u/0/folders/13JyzKDcTnEEyo2IJ6gXmPvTEVVCGS5zE
+
 Cleaned Dataset:
 https://drive.google.com/drive/folders/14VW2-a3BWSb_LJa1VsnMAsRkHZgPbDis?usp=sharing
 
