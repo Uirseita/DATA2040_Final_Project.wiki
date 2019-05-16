@@ -1,5 +1,5 @@
 # Introduction
-The purpose of this project was to extend our flight delay prediction model from DATA 1030 class. In the original project, we used various machine learning methods (such as Random Forest, AdaBoost, Extreme Random Trees, Naive Bayes, and K-NN) to predict whether a given flight would be delayed by more than 15 minutes, using data of all domestic flights from 2016-2017. However, we were not able to use the time-series aspect of the data effectively. Intuitively, knowing data about departing flights which precede a given flight should be informative, for example, when there is a computer glitch that lasts a few hours, which is a scenario not able to be captured by the previous models. Many weather data features, for instance, were not useful in the previous model, because there were not many adverse weather events that had a huge impact on delays (the most impactful were freezing rain and summer thunderstorms). However, being able to contextualize these features in a neighborhood by time could improve the performance of our model.
+The purpose of this project was to extend our flight delay prediction model from DATA 1030 class by using recurrent neural networks (RNNs). In the original project, we used various machine learning methods (such as Random Forest, AdaBoost, Extreme Random Trees, Naive Bayes, and K-NN) to predict whether a given flight would be delayed by more than 15 minutes, using data of all domestic flights from 2016-2017. However, we were not able to use the time-series aspect of the data effectively. Intuitively, knowing data about departing flights which precede a given flight should be informative, for example, when there is a computer glitch that lasts a few hours, which is a scenario not able to be captured by the previous models. Many weather data features, for instance, were not useful in the previous model, because there were not many adverse weather events that had a huge impact on delays (the most impactful were freezing rain and summer thunderstorms). However, being able to contextualize these features in a neighborhood by time could improve the performance of our model.
 
 # Data and Preprocessing
 The data used was a subset of the 2016-2017 domestic flight data from our previous project (we just select the LAX airport for this example due to computational demands, as the entire dataset is over 6 GB, while our subset is 286 MB). Our cleaned dataset (https://www.dropbox.com/s/tx0yvl1mnn8r5h4/cleaned_LAX.csv?dl=0) was created by combining four datasets:
@@ -20,10 +20,17 @@ This has information about number of seats per airplane, and was also obtained v
 This contains information on weather types, temperature, pressure, visibility, wind speed and direction, per airport. We matched the WBAN airport codes to merge the weather data with the BTS data.
 
 ## Preprocessing
-We first sorted the values by date and time, since they were not ordered chronologically. After selecting certain informative features (number of seats, destination passenger count, carrier airline, distance of flight, departure time, origin temperature, origin precipitation, airplane manufacturer) for our X features, we transformed the categorical manufacturer name into a one-hot-encoded matrix. After, we fit a MinMaxScaler to standardize the values, so that there would be no vanishing or exploding gradient issues in the models.
+We first sorted the values by date and time, since they were not ordered chronologically. After selecting certain informative features (number of seats, destination passenger count, carrier airline, distance of flight, departure time, origin temperature, origin precipitation, airplane manufacturer) for our X features, we transformed the categorical manufacturer name into a one-hot-encoded matrix. After, we fit a MinMaxScaler to standardize the values, so that there would be no vanishing or exploding gradient issues in the neural networks. 
 
-# Model
-The model
+To create the dataset to input into an RNN, we also set a "look_back," or the number of preceding flights' data to include in the model, making our matrix of X values a 3rd order tensor, with the middle dimension equal to the value of look_back. We create a train/test split with 20% of the observations reserved for validation. After these steps, the data is ready to be input into our models.
+
+# Modelling
+We note that 1 - mean(departure delay) = 0.768. In other words, 76.8% of flights are on-time in our data, so the most naive model would be to assume all flights are on-time, which would achieve an accuracy of 76.8%. This is a quick, but reasonable (and actually performed better than some of the previous methods we tried last semester) method to obtain a baseline.
+
+The more sophisticated baseline we started with was a simple neural network with two dense layers of 32 neurons (relu activations and 0.2 dropout rate), with a last dense layer with look_back neurons and softmax activation. All our models were compiled with the adam optimizer and binary_crossentropy loss. This was a reasonable baseline because it only took around 1/6 of the time per epoch to train compared to the RNNs, and it was interesting to compare the dense layer NN to the RNNs.
+![Figure 1: architecture of baseline NN](https://github.com/Uirseita/DATA2040_Final_Project/blob/master/RNN_mini_project/rnn1_arch.PNG?raw=true)
+
+Next, we proceed with the recurrent neural networks. W
 
 # Results
 Results
